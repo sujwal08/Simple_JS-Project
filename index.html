@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project Color Changer</title>
+
+    <style>
+      body {
+        font-family: Arial, Helvetica, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+        transition: background 0.5s;
+      }
+
+      h1 {
+        margin-bottom: 20px;
+      }
+
+      .button-container {
+        display: flex;
+        gap: 10px;
+      }
+
+      .button {
+        cursor: pointer;
+        padding: 10px 20px;
+        border: none;
+        border-radius: 5px;
+        font-size: 16px;
+      }
+
+      #red {
+        background: #ff6b6b;
+      }
+
+      #green {
+        background: #66cc99;
+      }
+
+      #blue {
+        background: #007bff;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Color Switcher</h1>
+
+    <div class="button-container">
+      <button id="red" class="button">Red</button>
+      <button id="green" class="button">Green</button>
+      <button id="blue" class="button">Blue</button>
+    </div>
+
+    <script>
+      const buttons = document.querySelectorAll(".button");
+
+      buttons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const bg = window.getComputedStyle(button).backgroundColor;
+          document.body.style.background = bg;
+        });
+      });
+    </script>
+  </body>
+</html>
